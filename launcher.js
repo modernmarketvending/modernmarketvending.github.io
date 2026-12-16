@@ -9,7 +9,7 @@
     // Opened from the home screen: hide the setup steps and go to the tool.
     // The Open button stays, in case someone comes back to this page.
     document.getElementById('setup').hidden = true;
-    location.replace(open.href);
+    if (!window.mmvOpening) location.replace(open.href);
     return;
   }
 
