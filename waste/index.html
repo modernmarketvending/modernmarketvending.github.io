@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style>.opening body{visibility:hidden}html{background:#F7F8F6}</style>
+<script>
+// Opened from a saved icon: go straight to the tool before this page is drawn.
+(function () {
+  if (!/[?&]app=/.test(location.search) && navigator.standalone !== true &&
+      !matchMedia('(display-mode: standalone)').matches) return;
+  var page = document.documentElement;
+  window.mmvOpening = true;
+  page.className = 'opening';
+  location.replace('https://script.google.com/a/macros/modernmarketvending.com/s/AKfycby3cbSWFMxaFpOqPgUFBxD_FrPBh9PINYY214wV-jDLgu5k070-H8HDdtLHGKusgFwfmg/exec');
+  // If the tool is slow, or someone comes back here, show the Open button.
+  setTimeout(function () { page.className = ''; }, 4000);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7F8F6">
