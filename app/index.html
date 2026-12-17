@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<style>.opening body{visibility:hidden}.saved #setup{display:none}html{background:#F7F8F6}</style>
+<style>.opening body{visibility:hidden}.saved #setup{display:none}#open{margin-top:32px}html{background:#F7F8F6}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7F8F6">
@@ -35,31 +35,32 @@
 <p class="eyebrow">Modern Market Vending</p>
 <h1>MMV app</h1>
 <p>Sites, tasks, waste and the team directory in one place.</p>
-<a class="button" id="open" href="https://script.google.com/a/macros/modernmarketvending.com/s/AKfycbwavJvaFa2GWwf1XGg2xAv3xjZ3p0I7vMUv2amyUzvBEPBbDFCo5P2uU6oK9WJARSrD/exec">Open MMV app</a>
-
 <section id="setup">
 <h2>Save it to your home screen</h2>
+<p>Do this from this page. If you open the app first, your phone won't get the MMV icon.</p>
 <div id="iphone">
 <ol>
-<li>Open this page in <strong>Safari</strong>.</li>
+<li>Stay on this page, in <strong>Safari</strong>.</li>
 <li>Tap <strong>Share</strong>. If you don't see it, tap the <strong>three dots</strong> first.</li>
 <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-<li>Tap <strong>Add</strong>.</li>
+<li>Check that you see the MMV icon, then tap <strong>Add</strong>.</li>
 </ol>
 </div>
 <div id="android" hidden>
 <button class="button secondary" id="install" hidden>Add to home screen</button>
 <ol>
-<li>Open this page in <strong>Chrome</strong>.</li>
+<li>Stay on this page, in <strong>Chrome</strong>.</li>
 <li>Tap the <strong>three dots</strong> at the top right.</li>
 <li>Tap <strong>Add to home screen</strong>, then follow the steps.</li>
 </ol>
 </div>
 <p class="note">Sign in with your Modern Market Vending Google account if asked.</p>
 </section>
+<a class="button secondary" id="open" href="https://script.google.com/a/macros/modernmarketvending.com/s/AKfycbwavJvaFa2GWwf1XGg2xAv3xjZ3p0I7vMUv2amyUzvBEPBbDFCo5P2uU6oK9WJARSrD/exec">Open without saving</a>
 </main>
 <script>
 (function () {
+  if (document.documentElement.className) document.getElementById('open').textContent = 'Open MMV app';
   var android = /Android/i.test(navigator.userAgent);
   document.getElementById('iphone').hidden = android;
   document.getElementById('android').hidden = !android;
