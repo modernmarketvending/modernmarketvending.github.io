@@ -2,77 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<style>.opening body{visibility:hidden}.saved #setup{display:none}#open{margin-top:32px}html{background:#F7F8F6}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7F8F6">
 <title>MMV app</title>
-<meta name="apple-mobile-web-app-title" content="MMV">
-<link rel="apple-touch-icon" href="icon-180.png">
+<!-- The app moved. This page keeps old links and saved icons working. -->
+<meta http-equiv="refresh" content="0; url=https://modern-market-vending.firebaseapp.com/">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<script>
-// Opened from the saved icon: go straight to the app before this page is drawn.
-// Keep this below the icon tags, and never run it in a normal browser tab. An iPhone
-// reads this page again while saving it, and leaving early loses the MMV icon.
-(function () {
-  if (navigator.standalone !== true && !matchMedia('(display-mode: standalone)').matches) return;
-  var page = document.documentElement;
-  page.className = 'opening';
-  location.replace('https://script.google.com/a/macros/modernmarketvending.com/s/AKfycbwavJvaFa2GWwf1XGg2xAv3xjZ3p0I7vMUv2amyUzvBEPBbDFCo5P2uU6oK9WJARSrD/exec');
-  // If the app is slow, or someone comes back here, show the Open button.
-  setTimeout(function () { page.className = 'saved'; }, 4000);
-})();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <main>
 <img class="icon" src="icon-180.png" alt="">
 <p class="eyebrow">Modern Market Vending</p>
-<h1>MMV app</h1>
-<p>Sites, tasks, waste and the team directory in one place.</p>
-<section id="setup">
-<h2>Save it to your home screen</h2>
-<p>Do this from this page. If you open the app first, your phone won't get the MMV icon.</p>
-<div id="iphone">
-<ol>
-<li>Stay on this page, in <strong>Safari</strong>.</li>
-<li>Tap <strong>Share</strong>. If you don't see it, tap the <strong>three dots</strong> first.</li>
-<li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-<li>Check that you see the MMV icon, then tap <strong>Add</strong>.</li>
-</ol>
-</div>
-<div id="android" hidden>
-<button class="button secondary" id="install" hidden>Add to home screen</button>
-<ol>
-<li>Stay on this page, in <strong>Chrome</strong>.</li>
-<li>Tap the <strong>three dots</strong> at the top right.</li>
-<li>Tap <strong>Add to home screen</strong>, then follow the steps.</li>
-</ol>
-</div>
-<p class="note">Sign in with your Modern Market Vending Google account if asked.</p>
-</section>
-<a class="button secondary" id="open" href="https://script.google.com/a/macros/modernmarketvending.com/s/AKfycbwavJvaFa2GWwf1XGg2xAv3xjZ3p0I7vMUv2amyUzvBEPBbDFCo5P2uU6oK9WJARSrD/exec">Open without saving</a>
+<h1>The MMV app has moved</h1>
+<p>Opening the new MMV app. If nothing happens, tap the button.</p>
+<a class="button" href="https://modern-market-vending.firebaseapp.com/">Open MMV app</a>
 </main>
-<script>
-(function () {
-  if (document.documentElement.className) document.getElementById('open').textContent = 'Open MMV app';
-  var android = /Android/i.test(navigator.userAgent);
-  document.getElementById('iphone').hidden = android;
-  document.getElementById('android').hidden = !android;
-  // Android can offer a real install button. iPhone does not allow one.
-  var install = document.getElementById('install'), prompt;
-  addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); prompt = e; install.hidden = false;
-  });
-  install.addEventListener('click', function () {
-    if (prompt) { prompt.prompt(); prompt = null; install.hidden = true; }
-  });
-})();
-</script>
 </body>
 </html>
