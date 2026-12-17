@@ -2,7 +2,7 @@
   "id": "/app/",
   "name": "MMV app",
   "short_name": "MMV",
-  "start_url": "./?app=1",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#F7F8F6",
